@@ -1,0 +1,81 @@
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: #f2f6f9; color: #233746; font: 16px/1.5 system-ui, sans-serif; }
+.wrap { width: min(100% - 32px, 1000px); margin: auto; }
+.header { background: #dcecf5; padding: 28px 0; border-bottom: 1px solid #c5dce8; }
+h1, h2, h3, p { margin-top: 0; }
+h1 { font-size: clamp(1.7rem, 5vw, 2.3rem); margin-bottom: 4px; }
+.header p { margin-bottom: 0; }
+.eyebrow { color: #456f86; font-size: .9rem; font-weight: 700; }
+main { padding-top: 28px; padding-bottom: 40px; }
+.intro, .form-card { background: #fff; border: 1px solid #d7e2e8; border-radius: 12px; padding: 20px; }
+.intro { margin-bottom: 16px; }
+h2 { font-size: 1.35rem; margin-bottom: 8px; }
+.notice { color: #425d6d; background: #eff6fa; border-radius: 8px; padding: 10px 12px; }
+label { display: block; font-weight: 700; margin-bottom: 6px; }
+input { width: 100%; max-width: 560px; padding: 11px 12px; border: 1px solid #93adbb; border-radius: 8px; color: inherit; font: inherit; }
+input[type="checkbox"] { width: auto; }
+input:focus-visible { outline: 3px solid #5599bd; outline-offset: 2px; }
+#count { margin: 12px 0 0; color: #526a77; }
+.forms { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr)); gap: 14px; }
+.forms-disclosure > summary { display: inline-block; margin: 0 0 16px; padding: 10px 14px; border-radius: 8px; background: #315f79; color: white; font-weight: 700; cursor: pointer; }
+.forms-disclosure > summary:focus-visible { outline: 3px solid #5599bd; outline-offset: 3px; }
+.form-card { overflow-wrap: anywhere; }
+.form-card h3 { font-size: 1.05rem; line-height: 1.4; margin-bottom: 12px; }
+.form-card p { margin: 6px 0 0; white-space: pre-wrap; }
+@media (max-width: 480px) { .header { padding: 20px 0; } .intro, .form-card { padding: 16px; } }
+
+#workspace form { border-top: 1px solid #d7e2e8; margin-top: 20px; padding-top: 16px; }
+#workspace label { margin-top: 10px; }
+#workspace select, #workspace textarea { display: block; width: 100%; max-width: 560px; padding: 10px; font: inherit; border: 1px solid #93adbb; border-radius: 8px; background: white; }
+#workspace button { margin: 12px 8px 0 0; padding: 9px 14px; font: inherit; cursor: pointer; }
+#workspace nav { display: flex; flex-wrap: wrap; }
+#workspace nav button[aria-pressed="true"] { background: #315d74; color: white; border-color: #315d74; }
+#workspace li { margin: 12px 0; overflow-wrap: anywhere; }
+#task-form details { margin-top: 16px; }
+#task-form summary { cursor: pointer; color: #315d74; font-weight: 700; }
+.calendar-nav { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+.calendar-nav button { padding: 8px; font: inherit; }
+.weekdays, .calendar-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
+.weekdays { text-align: center; font-weight: 700; }
+.calendar-grid button { min-width: 0; min-height: 54px; padding: 4px; border: 1px solid #c5dce8; border-radius: 6px; background: #f5f9fb; font: inherit; cursor: pointer; overflow-wrap: anywhere; }
+section[aria-label="Календарь"] { border-color: #c7dce8; box-shadow: 0 8px 26px rgba(43, 83, 104, .08); }
+section[aria-label="Календарь"] > h2 { color: #244f66; }
+.calendar-nav { padding: 12px; background: #eff7fb; border: 1px solid #d8eaf2; border-radius: 12px; }
+.calendar-nav strong { color: #244f66; text-transform: capitalize; padding: 0 5px; }
+.calendar-nav button { border: 1px solid #b8d2df; border-radius: 8px; background: #fff; color: #254d63; cursor: pointer; }
+.calendar-nav button:hover { background: #dfeff7; }
+.calendar-nav button:focus-visible, .calendar-grid button:focus-visible { outline: 3px solid #367ca0; outline-offset: 2px; }
+.weekdays { color: #536f7e; font-size: .85rem; padding: 8px 0; }
+.calendar-grid button { border-radius: 9px; color: #284657; background: #f8fbfd; transition: background-color .15s, border-color .15s; }
+.calendar-grid button:hover { background: #eaf5fa; border-color: #79a9bf; }
+.calendar-grid button[aria-current="date"] { box-shadow: inset 0 0 0 2px #4b96b9; font-weight: 700; }
+.calendar-grid button[aria-pressed="true"] { border: 2px solid #315d74; background: #dcecf5; }
+.calendar-grid button.has-moved-task { background: #fff1cc; border-color: #967121; }
+.calendar-grid button.has-moved-task[aria-pressed="true"] { border: 2px solid #775414; }
+.calendar-legend { font-size: .85rem; color: #4d6877; }
+.calendar-grid button.day-weekend { border-bottom: 4px solid #4783ad; }
+.calendar-grid button.day-holiday { border-bottom: 4px solid #b04b70; }
+.calendar-grid button.day-working { border-bottom: 4px solid #537b53; }
+.day-label { font-weight: 700; color: #35586b; }
+.day-holiday .day-label { color: #8b294d; }
+.day-working .day-label { color: #315d31; }
+.moved-task { border-left: 4px solid #b88318; padding-left: 10px; }
+.moved-badge { display: inline-block; padding: 2px 6px; border-radius: 5px; background: #fff1cc; color: #5c410d; font-weight: 700; }
+.overdue-mark { color: #a40000; font-weight: 700; }
+.calendar-grid small { display: block; font-size: .7rem; }
+section[aria-label="Календарь"] > h3 { color: #315d74; margin: 22px 0 8px; }
+@media (max-width: 480px) {
+  .calendar-nav { padding: 9px; gap: 6px; }
+  .calendar-nav strong { flex-basis: 100%; order: -1; }
+  .calendar-nav button { font-size: .85rem; }
+  .weekdays, .calendar-grid { gap: 3px; }
+  .calendar-grid button { padding: 3px 1px; border-radius: 6px; }
+  .calendar-grid small { font-size: .65rem; }
+}
+.drag-handle { display: inline-block; margin: 8px; padding: 6px; cursor: grab; color: #315d74; }
+.drag-handle.dragging { cursor: grabbing; user-select: none; }
+#selected-day-items label { margin-top: 8px; }
+#selected-day-items input, #selected-day-items select, #selected-day-items button { font: inherit; padding: 6px; }
+#selected-day-items li, #upcoming-tasks li, #overdue-tasks li, #report-list li { overflow-wrap: anywhere; }
+#report select, #report input:not([type="checkbox"]), #selected-day-items input, #selected-day-items select { max-width: 100%; }
